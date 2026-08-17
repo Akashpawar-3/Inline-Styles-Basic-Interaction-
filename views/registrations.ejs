@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+  <h1 style="color:#f8fafc;">Temporary Server-Side Storage</h1>
+  <p style="color:#94a3b8;">
+    This data lives only in server memory (a plain JS array). It resets every time the
+    server restarts, and has nothing to do with a real database yet.
+  </p>
+
+  <% if (registrations.length === 0) { %>
+    <p>No registrations stored yet. <a href="/" style="color:#93c5fd;">Register someone</a> to add one.</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Newsletter</th>
+          <th>Registered At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% registrations.forEach(function(r) { %>
+          <tr>
+            <td><%= r.id %></td>
+            <td><%= r.username %></td>
+            <td><%= r.email %></td>
+            <td><%= r.age %></td>
+            <td><%= r.gender %></td>
+            <td><%= r.newsletter ? 'Yes' : 'No' %></td>
+            <td><%= r.registeredAt %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+
+    <form action="/registrations/clear" method="POST" style="margin-top:1.5rem;">
+      <button type="submit" class="btn" style="background:#b91c1c;">Clear Temporary Storage</button>
+    </form>
+  <% } %>
+
+<%- include('partials/footer') %>

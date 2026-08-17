@@ -1,0 +1,259 @@
+<%- include('partials/header') %>
+
+  <h1 style="color:#f8fafc; margin-top:0;">Create an Account</h1>
+  <p style="color:#94a3b8;">
+    This form is validated <strong>twice</strong>: once instantly in your browser (inline JavaScript),
+    and again on the server (so nothing bad gets through even if JS is disabled).
+  </p>
+
+  <% if (Object.keys(errors).length > 0) { %>
+    <div style="background:#7f1d1d; color:#fecaca; border:1px solid #b91c1c; padding:0.8rem 1rem; border-radius:8px; margin-bottom:1.2rem;">
+      <strong>Please fix the following:</strong>
+      <ul style="margin:0.4rem 0 0 1.2rem; padding:0;">
+        <% Object.values(errors).forEach(function(msg) { %>
+          <li><%= msg %></li>
+        <% }); %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form id="registerForm" action="/register" method="POST" novalidate>
+
+    <!-- Username -->
+    <div class="form-group">
+      <label for="username" style="display:block; font-weight:600; margin-bottom:0.3rem;">Username</label>
+      <input
+        type="text" id="username" name="username"
+        value="<%= old.username || '' %>"
+        placeholder="e.g. akash_dev"
+        style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid <%= errors.username ? '#ef4444' : '#334155' %>; background:#0f172a; color:#e2e8f0;"
+      />
+      <small id="username-error" style="color:#f87171;"><%= errors.username || '' %></small>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email" style="display:block; font-weight:600; margin-bottom:0.3rem;">Email</label>
+      <input
+        type="email" id="email" name="email"
+        value="<%= old.email || '' %>"
+        placeholder="you@example.com"
+        style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid <%= errors.email ? '#ef4444' : '#334155' %>; background:#0f172a; color:#e2e8f0;"
+      />
+      <small id="email-error" style="color:#f87171;"><%= errors.email || '' %></small>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password" style="display:block; font-weight:600; margin-bottom:0.3rem;">Password</label>
+      <input
+        type="password" id="password" name="password"
+        placeholder="At least 8 characters, 1 letter & 1 number"
+        style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid <%= errors.password ? '#ef4444' : '#334155' %>; background:#0f172a; color:#e2e8f0;"
+      />
+      <div id="password-strength" style="height:6px; border-radius:4px; margin-top:6px; background:#334155;">
+        <div id="password-strength-bar" style="height:100%; width:0%; border-radius:4px; transition:width 0.2s, background 0.2s;"></div>
+      </div>
+      <small id="password-error" style="color:#f87171;"><%= errors.password || '' %></small>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label for="confirmPassword" style="display:block; font-weight:600; margin-bottom:0.3rem;">Confirm Password</label>
+      <input
+        type="password" id="confirmPassword" name="confirmPassword"
+        placeholder="Re-enter your password"
+        style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid <%= errors.confirmPassword ? '#ef4444' : '#334155' %>; background:#0f172a; color:#e2e8f0;"
+      />
+      <small id="confirmPassword-error" style="color:#f87171;"><%= errors.confirmPassword || '' %></small>
+    </div>
+
+    <!-- Age -->
+    <div class="form-group">
+      <label for="age" style="display:block; font-weight:600; margin-bottom:0.3rem;">Age</label>
+      <input
+        type="number" id="age" name="age" min="13" max="120"
+        value="<%= old.age || '' %>"
+        style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid <%= errors.age ? '#ef4444' : '#334155' %>; background:#0f172a; color:#e2e8f0;"
+      />
+      <small id="age-error" style="color:#f87171;"><%= errors.age || '' %></small>
+    </div>
+
+    <!-- Phone (optional) -->
+    <div class="form-group">
+      <label for="phone" style="display:block; font-weight:600; margin-bottom:0.3rem;">Phone <span style="color:#64748b; font-weight:400;">(optional)</span></label>
+      <input
+        type="tel" id="phone" name="phone"
+        value="<%= old.phone || '' %>"
+        placeholder="+91 98765 43210"
+        style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid <%= errors.phone ? '#ef4444' : '#334155' %>; background:#0f172a; color:#e2e8f0;"
+      />
+      <small id="phone-error" style="color:#f87171;"><%= errors.phone || '' %></small>
+    </div>
+
+    <!-- Gender (select = new interaction type) -->
+    <div class="form-group">
+      <label for="gender" style="display:block; font-weight:600; margin-bottom:0.3rem;">Gender <span style="color:#64748b; font-weight:400;">(optional)</span></label>
+      <select id="gender" name="gender" style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#e2e8f0;">
+        <option value="" <%= !old.gender ? 'selected' : '' %>>Prefer not to say</option>
+        <option value="Male" <%= old.gender === 'Male' ? 'selected' : '' %>>Male</option>
+        <option value="Female" <%= old.gender === 'Female' ? 'selected' : '' %>>Female</option>
+        <option value="Other" <%= old.gender === 'Other' ? 'selected' : '' %>>Other</option>
+      </select>
+    </div>
+
+    <!-- Bio (textarea with live character counter) -->
+    <div class="form-group">
+      <label for="bio" style="display:block; font-weight:600; margin-bottom:0.3rem;">Short Bio <span style="color:#64748b; font-weight:400;">(optional, max 200 chars)</span></label>
+      <textarea
+        id="bio" name="bio" rows="3" maxlength="200"
+        style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid <%= errors.bio ? '#ef4444' : '#334155' %>; background:#0f172a; color:#e2e8f0;"
+      ><%= old.bio || '' %></textarea>
+      <small id="bio-counter" style="color:#64748b;">0 / 200</small>
+      <small id="bio-error" style="color:#f87171;"><%= errors.bio || '' %></small>
+    </div>
+
+    <!-- Newsletter checkbox -->
+    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+      <input type="checkbox" id="newsletter" name="newsletter" <%= old.newsletter ? 'checked' : '' %> style="width:auto;" />
+      <label for="newsletter" style="margin:0; font-weight:400;">Subscribe me to the newsletter</label>
+    </div>
+
+    <!-- Terms checkbox (required) -->
+    <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+      <input type="checkbox" id="terms" name="terms" style="width:auto;" />
+      <label for="terms" style="margin:0; font-weight:400;">I accept the Terms &amp; Conditions</label>
+    </div>
+    <small id="terms-error" style="color:#f87171; display:block; margin-bottom:1rem;"><%= errors.terms || '' %></small>
+
+    <button type="submit" class="btn">Create Account</button>
+  </form>
+
+  <!-- ===================== INLINE CLIENT-SIDE VALIDATION ===================== -->
+  <script>
+    (function () {
+      const form = document.getElementById("registerForm");
+
+      const fields = {
+        username: {
+          el: document.getElementById("username"),
+          errorEl: document.getElementById("username-error"),
+          validate: (v) => {
+            if (v.trim().length < 3 || v.trim().length > 20) return "Username must be between 3 and 20 characters.";
+            if (!/^[a-zA-Z0-9_]+$/.test(v.trim())) return "Only letters, numbers, and underscores allowed.";
+            return "";
+          },
+        },
+        email: {
+          el: document.getElementById("email"),
+          errorEl: document.getElementById("email-error"),
+          validate: (v) => {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(v.trim()) ? "" : "Please enter a valid email address.";
+          },
+        },
+        password: {
+          el: document.getElementById("password"),
+          errorEl: document.getElementById("password-error"),
+          validate: (v) => {
+            if (v.length < 8) return "Password must be at least 8 characters.";
+            if (!/[A-Za-z]/.test(v) || !/[0-9]/.test(v)) return "Include at least one letter and one number.";
+            return "";
+          },
+        },
+        confirmPassword: {
+          el: document.getElementById("confirmPassword"),
+          errorEl: document.getElementById("confirmPassword-error"),
+          validate: (v) => {
+            const pw = document.getElementById("password").value;
+            return v === pw ? "" : "Passwords do not match.";
+          },
+        },
+        age: {
+          el: document.getElementById("age"),
+          errorEl: document.getElementById("age-error"),
+          validate: (v) => {
+            const n = Number(v);
+            if (!v || isNaN(n) || n < 13 || n > 120) return "Age must be between 13 and 120.";
+            return "";
+          },
+        },
+        phone: {
+          el: document.getElementById("phone"),
+          errorEl: document.getElementById("phone-error"),
+          validate: (v) => {
+            if (!v.trim()) return ""; // optional
+            return /^[0-9+\-\s()]{7,15}$/.test(v.trim()) ? "" : "Enter a valid phone number or leave blank.";
+          },
+        },
+        bio: {
+          el: document.getElementById("bio"),
+          errorEl: document.getElementById("bio-error"),
+          validate: (v) => (v.length > 200 ? "Bio must be 200 characters or fewer." : ""),
+        },
+        terms: {
+          el: document.getElementById("terms"),
+          errorEl: document.getElementById("terms-error"),
+          validate: (checked) => (checked ? "" : "You must accept the Terms & Conditions."),
+        },
+      };
+
+      // Live validation as the user types / interacts
+      Object.keys(fields).forEach((name) => {
+        const { el, errorEl, validate } = fields[name];
+        const eventType = el.type === "checkbox" ? "change" : "input";
+        el.addEventListener(eventType, () => {
+          const value = el.type === "checkbox" ? el.checked : el.value;
+          const message = validate(value);
+          errorEl.textContent = message;
+          el.style.borderColor = message ? "#ef4444" : "#334155";
+        });
+      });
+
+      // Live character counter for bio
+      const bio = document.getElementById("bio");
+      const bioCounter = document.getElementById("bio-counter");
+      bio.addEventListener("input", () => {
+        bioCounter.textContent = bio.value.length + " / 200";
+      });
+
+      // Live password-strength meter (basic interaction)
+      const password = document.getElementById("password");
+      const strengthBar = document.getElementById("password-strength-bar");
+      password.addEventListener("input", () => {
+        const v = password.value;
+        let score = 0;
+        if (v.length >= 8) score++;
+        if (/[A-Z]/.test(v)) score++;
+        if (/[0-9]/.test(v)) score++;
+        if (/[^A-Za-z0-9]/.test(v)) score++;
+
+        const percent = (score / 4) * 100;
+        strengthBar.style.width = percent + "%";
+        strengthBar.style.background =
+          score <= 1 ? "#ef4444" : score === 2 ? "#f59e0b" : score === 3 ? "#eab308" : "#22c55e";
+      });
+
+      // On submit: run every validator, block submission if anything fails
+      form.addEventListener("submit", function (e) {
+        let hasError = false;
+
+        Object.keys(fields).forEach((name) => {
+          const { el, errorEl, validate } = fields[name];
+          const value = el.type === "checkbox" ? el.checked : el.value;
+          const message = validate(value);
+          errorEl.textContent = message;
+          el.style.borderColor = message ? "#ef4444" : "#334155";
+          if (message) hasError = true;
+        });
+
+        if (hasError) {
+          e.preventDefault(); // stop the request — client-side catch
+        }
+        // If validation passes here, the form still submits to /register,
+        // where the SAME rules are checked again on the server.
+      });
+    })();
+  </script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+  <h1 style="color:#f8fafc;">Welcome, <%= entry.username %>!</h1>
+  <p style="color:#94a3b8;">Your registration passed both client-side and server-side validation, and has been saved to temporary server-side storage.</p>
+
+  <div style="background:#0f172a; border:1px solid #334155; border-radius:8px; padding:1.2rem; margin-bottom:1.5rem;">
+    <p><strong>Username:</strong> <%= entry.username %></p>
+    <p><strong>Email:</strong> <%= entry.email %></p>
+    <p><strong>Age:</strong> <%= entry.age %></p>
+    <p><strong>Phone:</strong> <%= entry.phone || 'Not provided' %></p>
+    <p><strong>Gender:</strong> <%= entry.gender %></p>
+    <p><strong>Bio:</strong> <%= entry.bio || 'Not provided' %></p>
+    <p><strong>Newsletter:</strong> <%= entry.newsletter ? 'Subscribed' : 'Not subscribed' %></p>
+    <p><strong>Registered at:</strong> <%= entry.registeredAt %></p>
+  </div>
+
+  <a href="/registrations" class="btn">View Temporary Storage</a>
+  <a href="/" class="btn" style="background:#334155;">Register Another</a>
+
+<%- include('partials/footer') %>
